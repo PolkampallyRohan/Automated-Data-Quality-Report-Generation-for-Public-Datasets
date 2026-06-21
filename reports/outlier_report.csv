@@ -1,0 +1,13 @@
+table,column,q1,q3,iqr,lower_bound,upper_bound,outlier_count,outlier_pct
+order_items,price,39.9,134.9,95.0,-102.6,277.4,8427,7.48
+order_items,freight_value,13.08,21.15,8.07,0.98,33.25,12134,10.77
+order_payments,payment_value,56.79,171.84,115.05,-115.78,344.41,7981,7.68
+order_payments,payment_installments,1.0,4.0,3.0,-3.5,8.5,6313,6.08
+products,product_name_lenght,42.0,57.0,15.0,19.5,79.5,290,0.9
+products,product_description_lenght,339.0,972.0,633.0,-610.5,1921.5,2078,6.43
+products,product_photos_qty,1.0,3.0,2.0,-2.0,6.0,849,2.63
+products,product_weight_g,300.0,1900.0,1600.0,-2100.0,4300.0,4551,13.81
+products,product_length_cm,18.0,38.0,20.0,-12.0,68.0,1380,4.19
+products,product_height_cm,8.0,21.0,13.0,-11.5,40.5,1892,5.74
+products,product_width_cm,15.0,30.0,15.0,-7.5,52.5,912,2.77
+order_reviews,review_score,4.0,5.0,1.0,2.5,6.5,14575,14.69

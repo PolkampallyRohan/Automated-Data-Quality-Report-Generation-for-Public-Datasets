@@ -1,0 +1,10 @@
+table,rows,columns,duplicate_rows,total_missing_values,overall_completeness_pct
+customers,99441,5,0,0,100.0
+geolocation,1000163,5,261831,0,100.0
+order_items,112650,7,0,0,100.0
+order_payments,103886,5,0,0,100.0
+order_reviews,99224,7,0,145903,78.99
+orders,99441,8,0,4908,99.38
+products,32951,9,0,2448,99.17
+sellers,3095,4,0,0,100.0
+category_translation,71,2,0,0,100.0

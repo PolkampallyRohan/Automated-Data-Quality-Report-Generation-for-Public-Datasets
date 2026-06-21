@@ -1,0 +1,703 @@
+
+    <html>
+    <head>
+        <title>Olist Data Quality Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 40px;
+                color: #222;
+            }
+            h1, h2 {
+                color: #1f4e79;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                margin-bottom: 30px;
+                font-size: 14px;
+            }
+            th, td {
+                border: 1px solid #ccc;
+                padding: 8px;
+                text-align: left;
+            }
+            th {
+                background-color: #f2f2f2;
+            }
+            img {
+                max-width: 900px;
+                width: 100%;
+                margin-bottom: 30px;
+                border: 1px solid #ddd;
+            }
+            .note {
+                background-color: #f8f9fa;
+                padding: 15px;
+                border-left: 5px solid #1f4e79;
+                margin-bottom: 25px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Data Quality Report: Brazilian E-Commerce Public Dataset by Olist</h1>
+
+        <div class="note">
+            <p>
+            This report evaluates the quality of the Brazilian E-Commerce Public Dataset by Olist.
+            The dataset contains 9 CSV files and the main orders table contains 99,441 rows,
+            satisfying the requirement of at least 5 files and a main table with more than 10,000 rows.
+            </p>
+        </div>
+
+        <h2>1. Dataset Overview</h2>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>table</th>
+      <th>rows</th>
+      <th>columns</th>
+      <th>duplicate_rows</th>
+      <th>total_missing_values</th>
+      <th>overall_completeness_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>customers</td>
+      <td>99441</td>
+      <td>5</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>geolocation</td>
+      <td>1000163</td>
+      <td>5</td>
+      <td>261831</td>
+      <td>0</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>order_items</td>
+      <td>112650</td>
+      <td>7</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>order_payments</td>
+      <td>103886</td>
+      <td>5</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>order_reviews</td>
+      <td>99224</td>
+      <td>7</td>
+      <td>0</td>
+      <td>145903</td>
+      <td>78.99</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>99441</td>
+      <td>8</td>
+      <td>0</td>
+      <td>4908</td>
+      <td>99.38</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>32951</td>
+      <td>9</td>
+      <td>0</td>
+      <td>2448</td>
+      <td>99.17</td>
+    </tr>
+    <tr>
+      <td>sellers</td>
+      <td>3095</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>category_translation</td>
+      <td>71</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.00</td>
+    </tr>
+  </tbody>
+</table>
+
+        <h2>2. Completeness Analysis</h2>
+        <p>
+        Completeness was assessed by calculating missing values and overall completeness percentage
+        for each table and column.
+        </p>
+        <img src="../plots/completeness_by_table.png">
+
+        <h2>3. Top Missing Columns</h2>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>table</th>
+      <th>column</th>
+      <th>data_type</th>
+      <th>missing_count</th>
+      <th>missing_pct</th>
+      <th>unique_count</th>
+      <th>unique_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>order_reviews</td>
+      <td>review_comment_title</td>
+      <td>object</td>
+      <td>87656</td>
+      <td>88.34</td>
+      <td>4527</td>
+      <td>4.56</td>
+    </tr>
+    <tr>
+      <td>order_reviews</td>
+      <td>review_comment_message</td>
+      <td>object</td>
+      <td>58247</td>
+      <td>58.70</td>
+      <td>36159</td>
+      <td>36.44</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>order_delivered_customer_date</td>
+      <td>object</td>
+      <td>2965</td>
+      <td>2.98</td>
+      <td>95664</td>
+      <td>96.20</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_category_name</td>
+      <td>object</td>
+      <td>610</td>
+      <td>1.85</td>
+      <td>73</td>
+      <td>0.22</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_photos_qty</td>
+      <td>float64</td>
+      <td>610</td>
+      <td>1.85</td>
+      <td>19</td>
+      <td>0.06</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_description_lenght</td>
+      <td>float64</td>
+      <td>610</td>
+      <td>1.85</td>
+      <td>2960</td>
+      <td>8.98</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_name_lenght</td>
+      <td>float64</td>
+      <td>610</td>
+      <td>1.85</td>
+      <td>66</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>order_delivered_carrier_date</td>
+      <td>object</td>
+      <td>1783</td>
+      <td>1.79</td>
+      <td>81018</td>
+      <td>81.47</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>order_approved_at</td>
+      <td>object</td>
+      <td>160</td>
+      <td>0.16</td>
+      <td>90733</td>
+      <td>91.24</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_width_cm</td>
+      <td>float64</td>
+      <td>2</td>
+      <td>0.01</td>
+      <td>95</td>
+      <td>0.29</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_length_cm</td>
+      <td>float64</td>
+      <td>2</td>
+      <td>0.01</td>
+      <td>99</td>
+      <td>0.30</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_weight_g</td>
+      <td>float64</td>
+      <td>2</td>
+      <td>0.01</td>
+      <td>2204</td>
+      <td>6.69</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_height_cm</td>
+      <td>float64</td>
+      <td>2</td>
+      <td>0.01</td>
+      <td>102</td>
+      <td>0.31</td>
+    </tr>
+    <tr>
+      <td>order_reviews</td>
+      <td>review_answer_timestamp</td>
+      <td>object</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>98248</td>
+      <td>99.02</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>order_id</td>
+      <td>object</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>99441</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>customer_id</td>
+      <td>object</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>99441</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>order_status</td>
+      <td>object</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>8</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>order_purchase_timestamp</td>
+      <td>object</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>98875</td>
+      <td>99.43</td>
+    </tr>
+    <tr>
+      <td>orders</td>
+      <td>order_estimated_delivery_date</td>
+      <td>object</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>459</td>
+      <td>0.46</td>
+    </tr>
+    <tr>
+      <td>sellers</td>
+      <td>seller_city</td>
+      <td>object</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>611</td>
+      <td>19.74</td>
+    </tr>
+  </tbody>
+</table>
+        <img src="../plots/top_missing_columns.png">
+
+        <h2>4. Uniqueness and Duplicate Row Analysis</h2>
+        <p>
+        Uniqueness was assessed using duplicate row counts and column-level unique value counts.
+        The geolocation table shows a large number of duplicate rows.
+        </p>
+        <img src="../plots/duplicate_rows_by_table.png">
+
+        <h2>5. Validity, Consistency, and Accuracy Checks</h2>
+        <p>
+        Rule-based checks were applied to identify invalid values, broken relationships,
+        inconsistent timestamps, and suspicious payment totals.
+        </p>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>category</th>
+      <th>table</th>
+      <th>check_name</th>
+      <th>issue_count</th>
+      <th>total_rows_checked</th>
+      <th>issue_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>validity</td>
+      <td>orders</td>
+      <td>order_delivered_customer_date should be parseable as datetime</td>
+      <td>2965</td>
+      <td>99441</td>
+      <td>2.98</td>
+    </tr>
+    <tr>
+      <td>validity</td>
+      <td>orders</td>
+      <td>order_delivered_carrier_date should be parseable as datetime</td>
+      <td>1783</td>
+      <td>99441</td>
+      <td>1.79</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>orders</td>
+      <td>carrier delivery timestamp should not be before approval timestamp</td>
+      <td>1359</td>
+      <td>99441</td>
+      <td>1.37</td>
+    </tr>
+    <tr>
+      <td>accuracy</td>
+      <td>order_payments</td>
+      <td>payment total should approximately match item + freight total</td>
+      <td>249</td>
+      <td>98665</td>
+      <td>0.25</td>
+    </tr>
+    <tr>
+      <td>validity</td>
+      <td>orders</td>
+      <td>order_approved_at should be parseable as datetime</td>
+      <td>160</td>
+      <td>99441</td>
+      <td>0.16</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>orders</td>
+      <td>customer delivery timestamp should not be before carrier delivery timestamp</td>
+      <td>23</td>
+      <td>99441</td>
+      <td>0.02</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>products</td>
+      <td>product_category_name should exist in translation table</td>
+      <td>13</td>
+      <td>32341</td>
+      <td>0.04</td>
+    </tr>
+    <tr>
+      <td>accuracy</td>
+      <td>orders</td>
+      <td>delivered orders should have customer delivery timestamp</td>
+      <td>8</td>
+      <td>99441</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <td>validity</td>
+      <td>products</td>
+      <td>product_weight_g should be &gt; 0</td>
+      <td>4</td>
+      <td>32951</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>order_payments</td>
+      <td>order_payments.order_id should exist in orders.order_id</td>
+      <td>0</td>
+      <td>103886</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>accuracy</td>
+      <td>orders</td>
+      <td>actual customer delivery should not be before purchase date</td>
+      <td>0</td>
+      <td>99441</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>orders</td>
+      <td>approval timestamp should not be before purchase timestamp</td>
+      <td>0</td>
+      <td>99441</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>order_items</td>
+      <td>order_items.seller_id should exist in sellers.seller_id</td>
+      <td>0</td>
+      <td>112650</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>order_items</td>
+      <td>order_items.product_id should exist in products.product_id</td>
+      <td>0</td>
+      <td>112650</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>order_reviews</td>
+      <td>order_reviews.order_id should exist in orders.order_id</td>
+      <td>0</td>
+      <td>99224</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>validity</td>
+      <td>order_payments</td>
+      <td>payment_value should be &gt;= 0</td>
+      <td>0</td>
+      <td>103886</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>consistency</td>
+      <td>order_items</td>
+      <td>order_items.order_id should exist in orders.order_id</td>
+      <td>0</td>
+      <td>112650</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>validity</td>
+      <td>order_items</td>
+      <td>price should be &gt;= 0</td>
+      <td>0</td>
+      <td>112650</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>validity</td>
+      <td>orders</td>
+      <td>order_estimated_delivery_date should be parseable as datetime</td>
+      <td>0</td>
+      <td>99441</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>validity</td>
+      <td>orders</td>
+      <td>order_purchase_timestamp should be parseable as datetime</td>
+      <td>0</td>
+      <td>99441</td>
+      <td>0.00</td>
+    </tr>
+  </tbody>
+</table>
+        <img src="../plots/quality_issues_by_category.png">
+
+        <h2>6. Outlier Detection</h2>
+        <p>
+        Outliers were detected using the interquartile range method for key numeric columns.
+        </p>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>table</th>
+      <th>column</th>
+      <th>q1</th>
+      <th>q3</th>
+      <th>iqr</th>
+      <th>lower_bound</th>
+      <th>upper_bound</th>
+      <th>outlier_count</th>
+      <th>outlier_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>order_reviews</td>
+      <td>review_score</td>
+      <td>4.00</td>
+      <td>5.00</td>
+      <td>1.00</td>
+      <td>2.50</td>
+      <td>6.50</td>
+      <td>14575</td>
+      <td>14.69</td>
+    </tr>
+    <tr>
+      <td>order_items</td>
+      <td>freight_value</td>
+      <td>13.08</td>
+      <td>21.15</td>
+      <td>8.07</td>
+      <td>0.98</td>
+      <td>33.25</td>
+      <td>12134</td>
+      <td>10.77</td>
+    </tr>
+    <tr>
+      <td>order_items</td>
+      <td>price</td>
+      <td>39.90</td>
+      <td>134.90</td>
+      <td>95.00</td>
+      <td>-102.60</td>
+      <td>277.40</td>
+      <td>8427</td>
+      <td>7.48</td>
+    </tr>
+    <tr>
+      <td>order_payments</td>
+      <td>payment_value</td>
+      <td>56.79</td>
+      <td>171.84</td>
+      <td>115.05</td>
+      <td>-115.78</td>
+      <td>344.41</td>
+      <td>7981</td>
+      <td>7.68</td>
+    </tr>
+    <tr>
+      <td>order_payments</td>
+      <td>payment_installments</td>
+      <td>1.00</td>
+      <td>4.00</td>
+      <td>3.00</td>
+      <td>-3.50</td>
+      <td>8.50</td>
+      <td>6313</td>
+      <td>6.08</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_weight_g</td>
+      <td>300.00</td>
+      <td>1900.00</td>
+      <td>1600.00</td>
+      <td>-2100.00</td>
+      <td>4300.00</td>
+      <td>4551</td>
+      <td>13.81</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_description_lenght</td>
+      <td>339.00</td>
+      <td>972.00</td>
+      <td>633.00</td>
+      <td>-610.50</td>
+      <td>1921.50</td>
+      <td>2078</td>
+      <td>6.43</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_height_cm</td>
+      <td>8.00</td>
+      <td>21.00</td>
+      <td>13.00</td>
+      <td>-11.50</td>
+      <td>40.50</td>
+      <td>1892</td>
+      <td>5.74</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_length_cm</td>
+      <td>18.00</td>
+      <td>38.00</td>
+      <td>20.00</td>
+      <td>-12.00</td>
+      <td>68.00</td>
+      <td>1380</td>
+      <td>4.19</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_width_cm</td>
+      <td>15.00</td>
+      <td>30.00</td>
+      <td>15.00</td>
+      <td>-7.50</td>
+      <td>52.50</td>
+      <td>912</td>
+      <td>2.77</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_photos_qty</td>
+      <td>1.00</td>
+      <td>3.00</td>
+      <td>2.00</td>
+      <td>-2.00</td>
+      <td>6.00</td>
+      <td>849</td>
+      <td>2.63</td>
+    </tr>
+    <tr>
+      <td>products</td>
+      <td>product_name_lenght</td>
+      <td>42.00</td>
+      <td>57.00</td>
+      <td>15.00</td>
+      <td>19.50</td>
+      <td>79.50</td>
+      <td>290</td>
+      <td>0.90</td>
+    </tr>
+  </tbody>
+</table>
+        <img src="../plots/top_outlier_columns.png">
+
+        <h2>7. Generated Supporting Files</h2>
+        <ul>
+            <li>reports/table_summary.csv</li>
+            <li>reports/column_profile.csv</li>
+            <li>reports/quality_checks.csv</li>
+            <li>reports/outlier_report.csv</li>
+            <li>plots/completeness_by_table.png</li>
+            <li>plots/top_missing_columns.png</li>
+            <li>plots/duplicate_rows_by_table.png</li>
+            <li>plots/quality_issues_by_category.png</li>
+            <li>plots/top_outlier_columns.png</li>
+        </ul>
+    </body>
+    </html>
+    
